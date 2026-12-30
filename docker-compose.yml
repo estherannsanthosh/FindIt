@@ -1,0 +1,45 @@
+services:
+  frontend:
+    build: ./client
+    container_name: findit-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - findit-network
+    restart: unless-stopped
+
+  backend:
+    build: ./server
+    container_name: findit-backend
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongodb:27017/findit
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - findit-network
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7.0
+    container_name: findit-database
+    volumes:
+      - findit-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - findit-network
+    restart: unless-stopped
+
+volumes:
+  findit-data:
+
+networks:
+  findit-network:
+    driver: bridge
