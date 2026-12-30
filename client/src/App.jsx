@@ -18,6 +18,7 @@ function App() {
       <main id="home" className="hero">
         <h1>Lost something? Found something?</h1>
         <p>Let's reconnect it!</p>
+        <p>FindIt is live — helping lost items find their way home!</p>
         <button>Browse Items</button>
         <button>Report an Item</button>
 
