@@ -23,7 +23,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-         role-to-assume: arn:aws:iam::838644512681:role/FindIt-GitHub-Actions-Role
+          role-to-assume: arn:aws:iam::838644512681:role/FindIt-GitHub-Actions-Role
           aws-region: ap-southeast-2
 
       - name: Deploy through AWS Systems Manager
