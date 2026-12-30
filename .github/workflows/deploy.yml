@@ -34,10 +34,11 @@ jobs:
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
             --document-name "AWS-RunShellScript" \
-            --parameters '{"commands":["sudo -u ubuntu git -C /home/ubuntu/FindIt pull --ff-only origin main && cd /home/ubuntu/FindIt && docker compose up -d --build && curl --fail http://localhost/api/health"]}' \
+            --parameters '{"commands":["set -e\nsudo -u ubuntu git -C /home/ubuntu/FindIt pull --ff-only origin main && cd /home/ubuntu/FindIt && docker compose up -d --build && for i in $(seq 1 30); do if curl --fail --silent http://localhost/api/health; then exit 0; fi; echo \"Waiting for FindIt backend...\"; sleep 5; done; echo \"Health check failed after retries\"; exit 1"]}' \
+            --query "Command.CommandId" \
             --output text)
 
-          echo "Deployment command: $COMMAND_ID"
+          echo "Deployment command ID: $COMMAND_ID"
 
           for i in {1..60}; do
             STATUS=$(aws ssm get-command-invocation \
